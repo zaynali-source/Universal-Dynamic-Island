@@ -2,9 +2,11 @@
 
 Portable Android Dynamic Island project inspired by PenguinOS. Independent from Nex Tuner and Fox Tuner.
 
-## Source bundle
+## Source status
 
-The current local working source package is Alpha 5. It adds runtime Poco F6 cutout geometry support and a verified device research profile. The repository's original Alpha 3 archive remains available; the Alpha 5 source package is attached in the development conversation pending a full expanded-source import.
+The latest local development package is **Alpha 5**. It contains the complete Android project plus the Poco F6 runtime cutout-placement change and device research profile. Download the Alpha 5 source ZIP from the active development conversation.
+
+The repository's original `UniversalDynamicIsland-alpha3.tar.xz` remains the older archived baseline. The latest Poco F6 geometry additions are also committed as readable source files under `UniversalDynamicIsland/app/src/main/java/dev/udi/` and `docs/DEVICE_PROFILE_PERIDOT.md`. The full Alpha 5 source-tree import into GitHub is still pending.
 
 ## Build
 
