@@ -57,6 +57,10 @@ class IslandOverlayService : Service() {
             }
         }
         compose.setOnApplyWindowInsetsListener { _, insets ->
+            val geometry = DisplayGeometry.from(compose, insets)
+            params.x = geometry.horizontalCenterOffsetPx
+            params.y = geometry.topInsetPx
+            try { wm.updateViewLayout(compose, params) } catch (_: Exception) { }
             compose.post { applyDeviceGeometry() }
             insets
         }
