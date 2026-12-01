@@ -18,7 +18,7 @@ data class DisplayGeometry(
         get() = cutoutBounds?.let { it.centerX() - displayWidthPx / 2 } ?: 0
 
     companion object {
-        fun from(view: View): DisplayGeometry {
+        fun from(view: View, windowInsets: WindowInsets? = view.rootWindowInsets): DisplayGeometry {
             val context = view.context
             val manager = context.getSystemService(WindowManager::class.java)
             val realSize = Point()
@@ -27,7 +27,7 @@ data class DisplayGeometry(
             val width = realSize.x.takeIf { it > 0 } ?: context.resources.displayMetrics.widthPixels
             val height = realSize.y.takeIf { it > 0 } ?: context.resources.displayMetrics.heightPixels
 
-            val insets: WindowInsets? = if (Build.VERSION.SDK_INT >= 23) view.rootWindowInsets else null
+            val insets = if (Build.VERSION.SDK_INT >= 23) windowInsets else null
             val cutout = if (Build.VERSION.SDK_INT >= 28) insets?.displayCutout else null
             val bounds = cutout?.boundingRects
                 ?.filter { it.width() > 0 && it.height() > 0 && it.top <= height / 4 }
