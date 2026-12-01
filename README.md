@@ -1,21 +1,23 @@
 # Universal Dynamic Island
 
-Portable Android Dynamic Island project inspired by the PenguinOS Dynamic Island architecture.
+Portable Android Dynamic Island project inspired by PenguinOS. Independent from Nex Tuner and Fox Tuner.
 
 ## Source bundle
 
-Download [`UniversalDynamicIsland-alpha3.tar.xz`](UniversalDynamicIsland-alpha3.tar.xz) from this repository and extract it with:
+The current local working source package is Alpha 5. It adds runtime Poco F6 cutout geometry support and a verified device research profile. The repository's original Alpha 3 archive remains available; the Alpha 5 source package is attached in the development conversation pending a full expanded-source import.
+
+## Build
+
+Requirements: JDK 17, Android SDK platform 35, Android build tools 35.0.0 and Gradle 8.9+.
 
 ```sh
-tar -xJf UniversalDynamicIsland-alpha3.tar.xz
+gradle :app:testDebugUnitTest :app:assembleDebug
 ```
 
-The archive contains the Android Gradle project, app source, documentation, and Magisk/KernelSU module template.
+## Poco F6 device profile
 
-## Status
+See [docs/DEVICE_PROFILE_PERIDOT.md](docs/DEVICE_PROFILE_PERIDOT.md). The portable runtime reads cutout bounds from Android WindowInsets instead of hard-coding ROM overlay dimensions.
 
-**Alpha 3 source only.** No APK is published or device-tested yet. Native SystemUI integration and several event providers remain incomplete. The module template is not ready to flash until an APK is built and staged. See `docs/PORT_STATUS.md` inside the extracted source tree.
+## Important limitations
 
-## Upstream reference
-
-The renderer architecture was studied against the PenguinOS `celerity` branch. This project uses an independent app-owned event model and does not claim full native SystemUI parity.
+This is an alpha source project, not a verified device-ready APK. Native status-bar icon overlap, lockscreen/doze, shade and Recents parity need ROM-specific SystemUI adapters. No APK has been compiled or tested on physical hardware in this environment.
