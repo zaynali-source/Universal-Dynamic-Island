@@ -8,6 +8,10 @@ The latest local development package is **Alpha 5**. It contains the complete An
 
 The repository's original `UniversalDynamicIsland-alpha3.tar.xz` remains the older archived baseline. The latest Poco F6 geometry additions are also committed as readable source files under `UniversalDynamicIsland/app/src/main/java/dev/udi/` and `docs/DEVICE_PROFILE_PERIDOT.md`. The full Alpha 5 source-tree import into GitHub is still pending.
 
+## PenguinOS port audit
+
+See [docs/PENGUINOS_PORT_AUDIT.md](docs/PENGUINOS_PORT_AUDIT.md) for the upstream celerity source audit, original feature map, native SystemUI adapter boundary, Magisk/KernelSU deployment design, and release gates.
+
 ## Build
 
 Requirements: JDK 17, Android SDK platform 35, Android build tools 35.0.0 and Gradle 8.9+.
